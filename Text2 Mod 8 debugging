@@ -1,0 +1,78 @@
+start
+    Declarations
+        string roomAName
+        num roomAValue
+        string roomBName
+        num roomBValue
+        string bothFilesDone = "N"
+        num HIGH_VALUE = 999999   // sentinel for EOF
+
+        InputFile roomAFile
+        InputFile roomBFile
+        OutputFile mergedFile
+
+    getReady()
+
+    while bothFilesDone = "N"
+        detailLoop()
+    endwhile
+
+    allDone()
+stop
+
+
+module getReady()
+    open roomAFile "roomAFile.dat"
+    open roomBFile "roomBFile.dat"
+    open mergedFile "mergedFile.dat"
+
+    readA()
+    readB()
+    checkBoth()
+return
+
+
+module readA()
+    input roomAName, roomAValue from roomAFile
+    if eof(roomAFile) then
+        roomAValue = HIGH_VALUE
+    endif
+return
+
+
+module readB()
+    input roomBName, roomBValue from roomBFile
+    if eof(roomBFile) then
+        roomBValue = HIGH_VALUE
+    endif
+return
+
+
+module checkBoth()
+    if roomAValue = HIGH_VALUE AND roomBValue = HIGH_VALUE then
+        bothFilesDone = "Y"
+    endif
+return
+
+
+module detailLoop()
+    // Files are sorted from highest → lowest.
+    // We output the *higher* value first.
+
+    if roomAValue > roomBValue then
+        output roomAName, roomAValue to mergedFile
+        readA()
+    else
+        output roomBName, roomBValue to mergedFile
+        readB()
+    endif
+
+    checkBoth()
+return
+
+
+module allDone()
+    close roomAFile
+    close roomBFile
+    close mergedFile
+return
